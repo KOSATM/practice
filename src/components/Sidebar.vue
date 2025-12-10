@@ -1,7 +1,7 @@
 <template>
   <div class="offcanvas offcanvas-end" id="sidebar" tabindex="-1">
     <div class="offcanvas-header border-bottom">
-      <h3 class="offcanvas-title fw-semibold">Menu</h3>
+      <h4 class="offcanvas-title fw-semibold">메뉴</h4>
       <button type="button" class="btn-close text-reset" @click="closeSidebar" aria-label="Close"></button>
     </div>
 
@@ -33,10 +33,10 @@ const router = useRouter()
 const route = useRoute()
 
 const menuItems = [
-  { name: 'planner', label: 'Planner', icon: 'bi bi-map-fill', route: '/planner/edit' },
-  { name: 'supporter', label: 'Supporter', icon: 'bi bi-people', route: '/supporter' },
-  { name: 'travelgram', label: 'Travelgram', icon: 'bi bi bi-instagram', route: '/travelgram' },
-  { name: 'mypage', label: 'MyPage', icon: 'bi bi-person-circle', route: '/mypage' },
+  { name: 'planner', label: '플래너', icon: 'bi bi-map-fill', route: '/planner/edit' },
+  { name: 'supporter', label: '서포터', icon: 'bi bi-people', route: '/supporter' },
+  { name: 'travelgram', label: '트래벌그램', icon: 'bi bi bi-instagram', route: '/travelgram' },
+  { name: 'mypage', label: '마이페이지', icon: 'bi bi-person-circle', route: '/mypage' },
 ]
 
 // 현재 라우트에 따라 활성 메뉴 결정 (메인 페이지에서는 null)

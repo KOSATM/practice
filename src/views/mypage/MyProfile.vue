@@ -99,7 +99,7 @@
       <p v-else class="text-muted text-center py-3">예약된 내역이 없습니다.</p>
     </BaseSection>
 
-    <BaseSection icon="bi-wallet2" title="Payment & Health" subtitle="결제 및 건강 정보">
+    <BaseSection icon="bi-wallet2" title="Payment" subtitle="결제 정보">
       <h4 class="text-secondary mb-3">Payment Methods</h4>
       <div v-if="profileData.paymentMethods.length > 0" class="d-flex flex-column gap-2 mb-4">
         <div v-for="(card, index) in profileData.paymentMethods" :key="index" class="custom-card p-3 d-flex align-items-center justify-content-between">
@@ -114,8 +114,11 @@
         </div>
       </div>
       <p v-else class="text-muted mb-4">등록된 카드가 없습니다.</p>
+    </BaseSection>
 
-      <h4 class="text-secondary mb-2">Medical Info</h4>
+    <BaseSection icon="bi-heart-pulse" title="Health" subtitle="건강 정보">
+    
+      <h4 class="text-secondary mb-2">Medicine info</h4>
       <div class="p-3 bg-light rounded-3">
         <div class="mb-2">
           <span class="fw-bold me-2" style="color: #ff8c00;">Allergies:</span>
@@ -126,6 +129,8 @@
           <span>{{ profileData.medicalInfo.dietaryRestrictions || 'None' }}</span>
         </div>
       </div>
+    
+    
     </BaseSection>
 
     <div class="d-flex gap-3 mt-5">
