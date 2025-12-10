@@ -1,12 +1,19 @@
 <template>
   <header class="page-header">
-    <div class="header-top">
-      <i v-if="icon" :class="['bi', icon, 'me-2', 'fs-2']" :style="{ color: iconColor }"></i>
+    <div class="d-flex flex-column">
+      <div class="d-flex align-items-center mb-1">
+        <i 
+          v-if="icon" 
+          :class="['bi', icon, 'me-2', 'fs-4']" 
+          :style="{ color: iconColor }"
+        ></i>
+        <h5 class="page-title m-0 fw-bold">{{ title }}</h5>
+      </div>
       
-      <h5 class="page-title m-0">{{ title }}</h5>
+      <p v-if="subtitle" class="page-subtitle text-muted m-0 ms-1">
+        {{ subtitle }}
+      </p>
     </div>
-
-    <p v-if="subtitle" class="page-subtitle text-muted">{{ subtitle }}</p>
   </header>
 </template>
 
@@ -21,28 +28,20 @@ defineProps({
 
 <style scoped>
 .page-header {
+  /* 통일된 웜톤 그라디언트 배경 */
   background: linear-gradient(90deg, #fffaf3 0%, #ffffff 100%);
-  padding: 1.25rem 1.5rem 1rem;
+  padding: 1.5rem 1.5rem;
   border-bottom: 1px solid rgba(27, 59, 111, 0.08);
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem; /* 하단 콘텐츠와의 여백 */
 }
 
-.header-top {
-  display: flex;
-  align-items: center;
-  /* 아이콘과 텍스트 수직 중앙 정렬 */
-  align-items: center; 
-}
-
-/* 폰트 설정은 글로벌(typography.scss)에 맡기고 제거 */
 .page-title {
-  /* font-family, font-weight, color 등 제거 -> 글로벌 h2 스타일 따름 */
+  color: #333; /* 기본 텍스트 컬러 통일 */
+  letter-spacing: -0.5px;
 }
 
 .page-subtitle {
-  /* font-size 제거 -> 글로벌 body 스타일(약 20px) 따름 */
-  /* color 제거 -> class="text-muted"로 제어 */
-  margin: 0.5rem 0 0 0; /* 상단 여백만 살짝 줌 */
-  padding-left: 2.5rem; /* 아이콘 너비만큼 들여쓰기 (선택사항) */
+  font-size: 0.9rem;
+  line-height: 1.4;
 }
 </style>

@@ -1,33 +1,23 @@
 <template>
+  <div class="mypage-page">
 
-      <PageHeader
-      title="Edit Profile"
-      subtitle="프로필 수정하기"
-      icon="bi-person"
-    />
+    <PageHeader title="MyPage" subtitle="나의 여행 정보" icon="bi-person" />
+    <BackButtonPageHeader title="Edit Profile" subtitle="나의 정보를 수정해보세요." />
 
     <div class="text-center mb-5">
       <div class="position-relative d-inline-block mb-3">
-        <img 
-          v-if="profileData.profileImage" 
-          :src="profileData.profileImage" 
-          alt="Profile"
+        <img v-if="profileData.profileImage" :src="profileData.profileImage" alt="Profile"
           class="rounded-circle shadow-sm border border-4 border-white"
-          style="width: 140px; height: 140px; object-fit: cover;" 
-        />
-        <div 
-          v-else 
+          style="width: 140px; height: 140px; object-fit: cover;" />
+        <div v-else
           class="rounded-circle shadow-sm border border-4 border-white bg-light d-flex align-items-center justify-content-center"
-          style="width: 140px; height: 140px;"
-        >
+          style="width: 140px; height: 140px;">
           <i class="bi bi-person text-secondary" style="font-size: 4rem;"></i>
         </div>
-        
-        <button 
-          @click="triggerImageInput"
+
+        <button @click="triggerImageInput"
           class="btn btn-primary rounded-circle position-absolute bottom-0 end-0 shadow-sm border border-2 border-white"
-          style="width: 42px; height: 42px; display: flex; align-items: center; justify-content: center;"
-        >
+          style="width: 42px; height: 42px; display: flex; align-items: center; justify-content: center;">
           <i class="bi bi-camera-fill text-white"></i>
         </button>
       </div>
@@ -37,7 +27,7 @@
           <i class="bi bi-trash me-1"></i> 이미지 삭제
         </button>
       </div>
-      
+
       <input ref="profileImageInput" type="file" accept="image/*" @change="handleImageUpload" hidden />
     </div>
 
@@ -80,13 +70,8 @@
 
       <label class="custom-label mb-3">Interests</label>
       <div class="d-flex flex-wrap gap-2">
-        <div 
-          v-for="interest in availableInterests" 
-          :key="interest.id" 
-          class="interest-chip"
-          :class="{ 'active': profileData.interests.includes(interest.id) }"
-          @click="toggleInterest(interest.id)"
-        >
+        <div v-for="interest in availableInterests" :key="interest.id" class="interest-chip"
+          :class="{ 'active': profileData.interests.includes(interest.id) }" @click="toggleInterest(interest.id)">
           <i :class="interest.icon"></i>
           <span class="ms-2">{{ interest.name }}</span>
         </div>
@@ -97,11 +82,13 @@
       <div class="row g-4">
         <div class="col-12">
           <label class="custom-label">Allergies</label>
-          <textarea class="form-control custom-input" rows="2" v-model="profileData.medicalInfo.allergies" placeholder="알레르기 정보 (예: 땅콩, 갑각류)"></textarea>
+          <textarea class="form-control custom-input" rows="2" v-model="profileData.medicalInfo.allergies"
+            placeholder="알레르기 정보 (예: 땅콩, 갑각류)"></textarea>
         </div>
         <div class="col-12">
           <label class="custom-label">Dietary Restrictions</label>
-          <textarea class="form-control custom-input" rows="2" v-model="profileData.medicalInfo.dietaryRestrictions" placeholder="식단 제한 (예: 채식, 글루텐 프리)"></textarea>
+          <textarea class="form-control custom-input" rows="2" v-model="profileData.medicalInfo.dietaryRestrictions"
+            placeholder="식단 제한 (예: 채식, 글루텐 프리)"></textarea>
         </div>
       </div>
     </BaseSection>
@@ -116,7 +103,8 @@
           </div>
         </div>
         <div class="form-check form-switch">
-          <input class="form-check-input" type="checkbox" role="switch" v-model="profileData.instagramConnected" style="width: 3rem; height: 1.5rem;">
+          <input class="form-check-input" type="checkbox" role="switch" v-model="profileData.instagramConnected"
+            style="width: 3rem; height: 1.5rem;">
         </div>
       </div>
     </BaseSection>
@@ -131,6 +119,7 @@
         {{ isLoading ? 'Saving...' : 'Save Changes' }}
       </BaseButton>
     </div>
+  </div>
 </template>
 
 <script setup>
@@ -219,19 +208,30 @@ onMounted(() => {
 </script>
 
 <style scoped>
+.mypage-page {
+  background-color: #fffaf3;
+  min-height: 100vh;
+  padding: 2rem 1.25rem;
+}
+
 /* 🖋️ 입력 폼 스타일 (Journal Style) */
 .custom-label {
-  font-family: 'memoment'; /* 제목 폰트 */
+  font-family: 'memoment';
+  /* 제목 폰트 */
   font-size: 1.1rem;
-  color: #ff8c00; /* Primary Color */
+  color: #ff8c00;
+  /* Primary Color */
   margin-bottom: 0.5rem;
   display: block;
 }
 
 .custom-input {
-  font-family: 'parkdahyun'; /* 본문 손글씨 폰트 */
-  font-size: 1.25rem; /* 글씨 시원하게 키움 */
-  border-radius: 1rem; /* 둥글게 */
+  font-family: 'parkdahyun';
+  /* 본문 손글씨 폰트 */
+  font-size: 1.25rem;
+  /* 글씨 시원하게 키움 */
+  border-radius: 1rem;
+  /* 둥글게 */
   border: 1px solid #dee2e6;
   padding: 0.7rem 1.2rem;
   background-color: #fff;
@@ -241,7 +241,8 @@ onMounted(() => {
 .custom-input:focus {
   border-color: #ff8c00;
   box-shadow: 0 0 0 4px rgba(255, 140, 0, 0.1);
-  background-color: #fffaf0; /* 포커스 시 아주 연한 오렌지 배경 */
+  background-color: #fffaf0;
+  /* 포커스 시 아주 연한 오렌지 배경 */
 }
 
 .custom-input:disabled {
@@ -271,6 +272,7 @@ onMounted(() => {
   background-color: #ff8c00;
   border-color: #ff8c00;
   color: white;
-  font-weight: normal; /* 손글씨체는 normal이 예쁨 */
+  font-weight: normal;
+  /* 손글씨체는 normal이 예쁨 */
 }
 </style>
