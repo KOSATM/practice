@@ -1,17 +1,11 @@
 <template>
-  <div id="app">
-    <!-- 🔹 헤더 -->
-    <AppHeader @toggle-sidebar="isSidebarOpen = true" />
+  <div id="app" class="layout-container"> <AppHeader @toggle-sidebar="isSidebarOpen = true" />
 
-    <!-- 🔹 사이드바 -->
     <Sidebar :isOpen="isSidebarOpen" @close="isSidebarOpen = false" />
 
-    <!-- 🔹 메인 컨텐츠 -->
-    <main class="container-fms">
-      <router-view /> <!-- ✅ 라우터 화면 표시 -->
+    <main class="main-content"> <router-view />
     </main>
 
-    <!-- 🔹 푸터 -->
     <AppFooter />
   </div>
 </template>
@@ -32,6 +26,4 @@ watch(isSidebarOpen, (v) => {
 })
 </script>
 <style scoped>
-
-  
 </style>

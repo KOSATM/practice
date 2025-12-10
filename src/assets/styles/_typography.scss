@@ -21,6 +21,12 @@
 body {
   font-family: 'parkdahyun';
   font-weight: 400;
+  
+  /* ✅ 글자 크기 키우기 (기본 16px -> 20px 정도로 변경) */
+  // font-size: 1.25rem; 
+  font-size: 25px;
+  /* 또는 px 단위가 편하시면: font-size: 20px; */
+
   line-height: 1.6;
   background-color: $body-bg;
   color: $body-color;

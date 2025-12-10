@@ -1335,14 +1335,6 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-/* 폰트 */
-.title {
-  font-family: "Siganpyo", sans-serif;
-}
-
-.sub {
-  font-family: "Kyobo2024", sans-serif;
-}
 
 /* -------------------------------
    기본 Hero 공통 스타일
