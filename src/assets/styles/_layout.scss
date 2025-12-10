@@ -1,0 +1,72 @@
+// src/assets/styles/_layout.scss
+
+// =========================================================
+// 🖥️ Web Standard Layout (Web First, Mobile Responsive)
+// =========================================================
+
+// 1. 전체 페이지 레이아웃 (Layout Wrapper)
+// 웹에서는 적당한 너비를 유지하고 중앙 정렬, 모바일에서는 꽉 차게 설정
+.layout-wrapper {
+  width: 100%;
+  max-width: 1200px; // 웹 표준 너비 (PC에서 너무 퍼지지 않게 잡아줌)
+  margin: 0 auto;    // 중앙 정렬
+  padding: 0 1.5rem; // 양옆 여백 (PC)
+  min-height: 100vh; // 컨텐츠가 적어도 화면 꽉 차게
+  display: flex;
+  flex-direction: column;
+
+  // 📱 모바일 (768px 미만) 대응
+  @include media-breakpoint-down(md) {
+    max-width: 100%; // 모바일에서는 꽉 차게
+    padding: 0 1rem; // 모바일에서는 여백을 조금 줄임
+  }
+}
+
+// 2. 메인 컨텐츠 영역 (Main Content)
+// 헤더와 푸터를 제외한 본문 영역이 남은 공간을 모두 차지하도록 설정
+.main-content {
+  flex: 1; // Footer를 바닥으로 밀어내기 위해 필수
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+
+  // 📱 모바일 대응
+  @include media-breakpoint-down(md) {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+}
+
+// 3. 섹션 공통 스타일 (Section Container)
+// 각 페이지 내부의 구획을 나눌 때 사용
+.section-container {
+  background-color: #ffffff;
+  border-radius: $border-radius-lg; // _theme.scss에서 정의한 둥글기
+  padding: 2.5rem; // PC에서는 넉넉한 내부 여백
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03); // 은은한 그림자
+  margin-bottom: 2rem;
+
+  // 📱 모바일 대응
+  @include media-breakpoint-down(md) {
+    padding: 1.5rem; // 모바일에서는 내부 공간 확보를 위해 패딩 줄임
+    border-radius: $border-radius; // 모서리 둥글기도 살짝 줄임
+    margin-bottom: 1.5rem;
+  }
+}
+
+// 4. (옵션) 모바일 전용 / PC 전용 유틸리티
+// 부트스트랩 클래스(d-none d-md-block)를 써도 되지만, 
+// 의미론적으로 관리하고 싶을 때 사용
+
+.only-web {
+  display: block;
+  @include media-breakpoint-down(md) {
+    display: none !important;
+  }
+}
+
+.only-mobile {
+  display: none;
+  @include media-breakpoint-down(md) {
+    display: block !important;
+  }
+}

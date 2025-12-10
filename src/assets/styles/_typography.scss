@@ -1,0 +1,39 @@
+// src/assets/styles/_typography.scss
+// ===============================
+// 🅰️ Custom Font Import
+// ===============================
+
+@font-face {
+  font-family: 'memoment';  // 제목용
+  src: url('@/assets/fonts/MemomentKkukkukk.ttf') format('truetype');
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'parkdahyun'; // 본문용
+  src: url('@/assets/fonts/ownglyphParkDaHyun.ttf') format('truetype');
+  font-style: normal;
+  font-display: swap;
+}
+
+
+body {
+  font-family: 'parkdahyun';
+  font-weight: 400;
+  line-height: 1.6;
+  background-color: $body-bg;
+  color: $body-color;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'memoment';
+  font-weight: 700; // 제목은 두껍게
+  color: $secondary; // 제목 색상을 '스카이 코랄'로 할지, '다크 그레이'로 할지 결정
+  // color: $body-color; // 깔끔한게 좋다면 다크 그레이 추천
+  margin-bottom: 1rem;
+}
+
+.text-muted {
+  color: lighten($body-color, 30%) !important;
+}
