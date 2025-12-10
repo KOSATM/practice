@@ -5,13 +5,12 @@
         <i class="bi bi-arrow-left-short back-icon fs-2" @click="$emit('back')"></i>
         
         <div class="d-flex flex-column justify-content-center">
-          <h2 class="step-title m-0 lh-1">{{ title }}</h2>
-          
+          <h5 class="step-title m-0 lh-1">{{ title }}</h5>
           <p v-if="subtitle" class="step-subtitle text-muted m-0 mt-1 fs-6">{{ subtitle }}</p>
         </div>
       </div>
       
-      <h4 class="step-step text-muted m-0">Step {{ step }}</h4>
+      <h6 class="step-step text-muted m-0">Step {{ step }}</h6>
     </div>
 
     <div v-if="progressPercent" class="progress mt-3" style="height: 6px;">

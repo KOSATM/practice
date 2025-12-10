@@ -57,6 +57,69 @@
 </template>
 
 <script setup>
+  import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
+import { useReviewStore } from '@/store/reviewStore'
+import api from '@/api/travelgramApi'
+import StepHeader from '@/components/common/StepHeader.vue'
+import PageHeader from '@/components/common/PageHeader.vue'
+
+const router = useRouter()
+const reviewStore = useReviewStore()
+
+const isLoading = ref(false)
+const selectedIndex = ref(null)
+
+// 화면 진입 시 API 호출
+onMounted(async () => {
+  // 이미 생성된 옵션이 있다면 다시 호출하지 않음 (뒤로가기 했다가 다시 온 경우 등)
+  if (reviewStore.generatedOptions.length > 0) return;
+
+  isLoading.value = true
+  try {
+    // planId와 reviewPostId는 이전 단계에서 store에 저장되어 있어야 함
+    const planId = reviewStore.planId; // 혹은 하드코딩된 ID (114 등)
+    const reviewPostId = reviewStore.reviewPostId;
+
+    // 백엔드 호출
+    const response = await api.generateAiStyles(planId, reviewPostId)
+    const options = response.data.data;
+    reviewStore.setGeneratedOptions(options)
+
+  } catch (error) {
+    console.error("AI Generation Failed:", error)
+    alert("Failed to generate AI captions.")
+  } finally {
+    isLoading.value = false
+  }
+})
+
+const selectStyle = (index) => {
+  selectedIndex.value = index
+}
+// 톤 코드에 따라 라벨 색상 클래스 반환
+const getLabelClass = (code) => {
+  switch (code) {
+    case 'EMOTIONAL': return 'poetic'
+    case 'INFORMATIVE': return 'inspirational' // 색상 매핑은 취향껏
+    case 'WITTY': return 'fun'
+    case 'SIMPLE': return 'casual'
+    default: return 'casual'
+  }
+}
+const goBack = () => router.back()
+const goNext = async() => {
+  if (selectedIndex.value === null) return
+
+  // 1. 선택된 옵션 객체 가져오기
+  const selectedOption = reviewStore.generatedOptions[selectedIndex.value]
+  // 2. Store Action 호출 -> caption과 hashtags 상태 업데이트
+  reviewStore.selectStyleOption(selectedOption)
+  await api.selectStyle(reviewStore.reviewPostId,reviewStore.reviewStyleId)
+  // 3. 다음 페이지(해시태그 선택)로 이동
+  reviewStore.nextStep()
+  router.push({ name: 'HashtagSelect' })
+}
 </script>
 
 <style scoped>

@@ -3,7 +3,7 @@
     <div class="header-top">
       <i v-if="icon" :class="['bi', icon, 'me-2', 'fs-2']" :style="{ color: iconColor }"></i>
       
-      <h4 class="page-title m-0">{{ title }}</h4>
+      <h5 class="page-title m-0">{{ title }}</h5>
     </div>
 
     <p v-if="subtitle" class="page-subtitle text-muted">{{ subtitle }}</p>
