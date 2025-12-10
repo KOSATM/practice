@@ -23,8 +23,8 @@ body {
   font-weight: 400;
   
   /* ✅ 글자 크기 키우기 (기본 16px -> 20px 정도로 변경) */
-  // font-size: 1.25rem; 
-  font-size: 25px;
+  font-size: 1.5rem; 
+  // font-size: 25px;
   /* 또는 px 단위가 편하시면: font-size: 20px; */
 
   line-height: 1.6;
@@ -42,4 +42,37 @@ h1, h2, h3, h4, h5, h6 {
 
 .text-muted {
   color: lighten($body-color, 30%) !important;
+}
+
+/* 본문 태그: Parkdahyun 폰트 */
+p {
+  font-family: 'parkdahyun', cursive;
+  margin-bottom: 1rem;
+  word-break: keep-all; /* 한글 단어 끊김 방지 */
+}
+
+/* 링크 태그: Orange Color + 밑줄 효과 */
+a {
+  color: #ff8c00;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'parkdahyun', cursive;
+
+  &:hover {
+    color: #e67e00;
+    text-decoration: underline;
+    text-underline-offset: 4px; /* 밑줄 간격 띄우기 */
+  }
+}
+
+/* 강조 텍스트 (Bootstrap .lead 등) */
+.lead {
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+
+/* 작은 텍스트 */
+small, .small {
+  font-size: 0.95rem; /* 손글씨라 너무 작게 안 함 */
 }
